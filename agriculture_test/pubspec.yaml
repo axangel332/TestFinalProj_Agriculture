@@ -25,21 +25,28 @@ dependencies:
   firebase_storage: ^12.3.0
   firebase_messaging: ^15.1.0    
 
+  # Cloudinary & Image Picker - DOWNSGRADED to resolve conflict
+  cloudinary_public: ^0.20.0
+  image_picker: ^1.1.2
+
   # State management
   provider: ^6.1.2
 
   # UI/UX and utilities
   cupertino_icons: ^1.0.8
-  image_picker: ^1.1.2
   cached_network_image: ^3.3.1
   flutter_localizations:
     sdk: flutter
-  intl: ^0.19.0
+  intl: ^0.20.2
   uuid: ^4.1.0
   flutter_slidable: ^3.1.0
   fluttertoast: ^8.2.6
   fl_chart: ^0.63.0
-
+  
+  # Add these for e-commerce
+  carousel_slider: ^4.2.1
+  shimmer: ^3.0.0
+  loading_animation_widget: ^1.2.0
 
 dev_dependencies:
   flutter_test:

@@ -1,9 +1,6 @@
+import 'package:agriculture_test/screens/home_screen1.dart';
+import 'package:agriculture_test/services/auth/register_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../providers/supplier_dashboard.dart';
-import '../../providers/buyer_dashboard.dart';
-import 'register_screen.dart';
 import 'package:agriculture_test/services/auth_services.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -32,27 +29,13 @@ class _LoginScreenState extends State<LoginScreen> {
     if (msg != null) {
       _showError(msg);
     } else {
-      final uid = FirebaseAuth.instance.currentUser!.uid;
-      final userDoc =
-          await FirebaseFirestore.instance.collection('users').doc(uid).get();
-
+      // Successfully logged in - navigate to product catalog
       if (!mounted) return;
-
-      if (userDoc.exists) {
-        final role = userDoc['role'];
-        if (role == 'supplier') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-                builder: (_) => SupplierDashboard(supplierId: uid)),
-          );
-        } else {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (_) => const BuyerDashboard()),
-          );
-        }
-      }
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+            builder: (_) => const HomeScreen()), // Go to product catalog
+      );
     }
 
     if (mounted) setState(() => _loading = false);
@@ -107,15 +90,37 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset('assets/logo.png', height: 100),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.9),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Image.asset('assets/logo.png', height: 80),
+                  ),
                   const SizedBox(height: 8),
                   const Text(
-                    "AgriConnect",
+                    "Welcome Back",
                     style: TextStyle(
                       fontSize: 28,
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.2,
+                      shadows: [
+                        Shadow(
+                          blurRadius: 10,
+                          color: Colors.black54,
+                          offset: Offset(2, 2),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    "Sign in to continue your journey",
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 16,
                     ),
                   ),
                   const SizedBox(height: 30),
@@ -139,32 +144,44 @@ class _LoginScreenState extends State<LoginScreen> {
                         TextField(
                           controller: _emailCtrl,
                           decoration: const InputDecoration(
-                              labelText: 'Email', border: OutlineInputBorder()),
+                            labelText: 'Email',
+                            border: OutlineInputBorder(),
+                            prefixIcon: Icon(Icons.email),
+                          ),
                         ),
                         const SizedBox(height: 12),
                         TextField(
                           controller: _passwordCtrl,
                           obscureText: true,
                           decoration: const InputDecoration(
-                              labelText: 'Password',
-                              border: OutlineInputBorder()),
+                            labelText: 'Password',
+                            border: OutlineInputBorder(),
+                            prefixIcon: Icon(Icons.lock),
+                          ),
                         ),
                         const SizedBox(height: 20),
                         _loading
                             ? const CircularProgressIndicator()
-                            : ElevatedButton(
-                                onPressed: _login,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.green.shade700,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
+                            : SizedBox(
+                                width: double.infinity,
+                                child: ElevatedButton(
+                                  onPressed: _login,
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.green.shade700,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 16),
                                   ),
-                                  minimumSize: const Size.fromHeight(50),
-                                ),
-                                child: const Text(
-                                  "Login",
-                                  style: TextStyle(
-                                      color: Colors.white, fontSize: 18),
+                                  child: const Text(
+                                    "Sign In",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                                 ),
                               ),
                         const SizedBox(height: 16),
@@ -177,8 +194,12 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
                           },
                           child: const Text(
-                            "Don’t have an account? Register",
-                            style: TextStyle(color: Colors.green),
+                            "Don't have an account? Create one",
+                            style: TextStyle(
+                              color: Colors.green,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         )
                       ],
